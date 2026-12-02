@@ -1,18 +1,28 @@
+
 "use client";
 
-import { createContext, useContext, useEffect, useState, ReactNode } from "react";
-import type { Product } from "./products";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  ReactNode,
+} from "react";
+import { PRODUCTS } from "./products";
 
-type CartItem = { product: Product; qty: number };
+type CartItem = {
+  id: number;
+  qty: number;
+};
 
 type CartContextType = {
   items: CartItem[];
-  addToCart: (product: Product) => void;
-  removeFromCart: (id: number) => void;
-  decreaseQty: (id: number) => void;
-  clearCart: () => void;
-  totalItems: number;
-  totalPrice: number;
+  add: (id: number, qty?: number) => void;
+  setQty: (id: number, qty: number) => void;
+  remove: (id: number) => void;
+  clear: () => void;
+  count: number;
+  subtotal: number;
 };
 
 const CartContext = createContext<CartContextType | null>(null);
@@ -21,57 +31,90 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [loaded, setLoaded] = useState(false);
 
-  // Page khulne par saved cart wapas lao
   useEffect(() => {
     try {
       const saved = localStorage.getItem("bazaarly-cart");
-      if (saved) setItems(JSON.parse(saved));
-    } catch {}
+
+      if (saved) {
+        const parsed = JSON.parse(saved);
+
+        if (Array.isArray(parsed)) {
+          const normalized = parsed
+            .map((item: any) => ({
+              id: Number(item.id ?? item.product?.id),
+              qty: Number(item.qty),
+            }))
+            .filter(
+              (item: CartItem) =>
+                PRODUCTS.some((p) => p.id === item.id) &&
+                Number.isFinite(item.qty) &&
+                item.qty > 0
+            );
+
+          setItems(normalized);
+        }
+      }
+    } catch {
+      setItems([]);
+    }
+
     setLoaded(true);
   }, []);
 
-  // Har badlav par cart save karo
   useEffect(() => {
     if (!loaded) return;
+
     try {
       localStorage.setItem("bazaarly-cart", JSON.stringify(items));
     } catch {}
   }, [items, loaded]);
 
-  function addToCart(product: Product) {
+  function add(id: number, qty = 1) {
+    if (!PRODUCTS.some((p) => p.id === id) || qty <= 0) return;
+
     setItems((prev) => {
-      const found = prev.find((i) => i.product.id === product.id);
+      const found = prev.find((item) => item.id === id);
+
       if (found) {
-        return prev.map((i) =>
-          i.product.id === product.id ? { ...i, qty: i.qty + 1 } : i
+        return prev.map((item) =>
+          item.id === id
+            ? { ...item, qty: item.qty + qty }
+            : item
         );
       }
-      return [...prev, { product, qty: 1 }];
+
+      return [...prev, { id, qty }];
     });
   }
 
-  function decreaseQty(id: number) {
+  function setQty(id: number, qty: number) {
     setItems((prev) =>
-      prev
-        .map((i) => (i.product.id === id ? { ...i, qty: i.qty - 1 } : i))
-        .filter((i) => i.qty > 0)
+      qty <= 0
+        ? prev.filter((item) => item.id !== id)
+        : prev.map((item) =>
+            item.id === id ? { ...item, qty } : item
+          )
     );
   }
 
-  function removeFromCart(id: number) {
-    setItems((prev) => prev.filter((i) => i.product.id !== id));
+  function remove(id: number) {
+    setItems((prev) => prev.filter((item) => item.id !== id));
   }
 
-  function clearCart() {
+  function clear() {
     setItems([]);
   }
 
-  const totalItems = items.reduce((sum, i) => sum + i.qty, 0);
-  const totalPrice = items.reduce((sum, i) => sum + i.qty * i.product.price, 0);
+  const count = items.reduce((sum, item) => sum + item.qty, 0);
+
+  const subtotal = items.reduce((sum, item) => {
+    const product = PRODUCTS.find((p) => p.id === item.id);
+    return sum + item.qty * (product?.price ?? 0);
+  }, 0);
 
   return (
     <CartContext.Provider
-      value={{ items, addToCart, removeFromCart, decreaseQty, clearCart, totalItems, totalPrice }}
+      value={{ items, add, setQty, remove, clear, count, subtotal }}
     >
       {children}
     </CartContext.Provider>
@@ -79,7 +122,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
 }
 
 export function useCart() {
-  const ctx = useContext(CartContext);
-  if (!ctx) throw new Error("useCart must be used inside CartProvider");
-  return ctx;
+  const context = useContext(CartContext);
+
+  if (!context) {
+    throw new Error("useCart must be used inside CartProvider");
+  }
+
+  return context;
 }
