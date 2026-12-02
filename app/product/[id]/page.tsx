@@ -9,7 +9,7 @@ import { useCart } from "@/lib/cart";
 
 export default function ProductPage() {
   const params = useParams();
-  const id = String(params.id);
+  const id = Number(params.id);
   const product = getProduct(id);
   const [qty, setQty] = useState(1);
   const { add } = useCart();
