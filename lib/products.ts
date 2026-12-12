@@ -10,6 +10,8 @@ export type Product = {
   emoji: string;
   department?: string;
   subcategory?: string;
+  sizes?: string[];
+  sizeLabel?: string;
 };
 
 const data: [string, string, number, string][] = [
@@ -33,7 +35,7 @@ const data: [string, string, number, string][] = [
   ["Toilet Freshener Block (Pack of 2)", "Toilet Cleaner", 160, "Fresh fragrance."],
   ["Drain Opener 500g", "Toilet Cleaner", 350, "Drain cleaning."],
   ["Glass Cleaner 250ml", "Glass Cleaner", 160, "Glass and mirrors."],
-  ["Glass Cleaner 500ml", "Glass Cleaner", 280, "Streak-free shine."],
+  ["Glass Cleaner 500ml", "Glass Cleaner", 280, "Glass and mirrors."],
   ["Glass Cleaner 1L", "Glass Cleaner", 480, "Large pack."],
   ["Mirror Cleaner Spray 400ml", "Glass Cleaner", 250, "Spray bottle."],
   ["Glass Cleaning Wipes (Pack of 20)", "Glass Cleaner", 300, "Ready-to-use wipes."],
@@ -80,22 +82,134 @@ const emojis: Record<string, string> = {
   "Household Accessories": "🏠"
 };
 
-const clothingData: [string, string, string, number, string, string][] = [
-  ["Basic Cotton T-Shirt", "Men's Clothing", "T-Shirts", 1200, "Comfortable everyday cotton T-shirt.", "👕"],
-  ["Men's Casual Shirt", "Men's Clothing", "Shirts", 2200, "Smart casual shirt for daily wear.", "👔"],
-  ["Men's Denim Jeans", "Men's Clothing", "Jeans", 2800, "Classic denim jeans.", "👖"],
-
-  ["Women's Casual Top", "Women's Clothing", "Tops", 1600, "Stylish everyday casual top.", "👚"],
-  ["Women's Kurti", "Women's Clothing", "Kurtis", 2400, "Comfortable everyday kurti.", "👗"],
-  ["Women's Jeans", "Women's Clothing", "Jeans", 2900, "Modern fit denim jeans.", "👖"],
-
-  ["Kids T-Shirt", "Kids' Clothing", "T-Shirts", 850, "Soft everyday T-shirt for kids.", "👕"],
-  ["Kids Casual Shirt", "Kids' Clothing", "Shirts", 1100, "Casual shirt for children.", "👔"],
-  ["Kids Trousers", "Kids' Clothing", "Trousers", 1300, "Comfortable kids trousers.", "👖"],
-
-  ["Casual Sneakers", "Shoes & Accessories", "Shoes", 3200, "Everyday casual sneakers.", "👟"],
-  ["Classic Sports Shoes", "Shoes & Accessories", "Sports Shoes", 3800, "Comfortable sports shoes.", "👟"],
-  ["Everyday Backpack", "Shoes & Accessories", "Accessories", 1800, "Useful everyday backpack.", "🎒"]
+const clothingData: {
+  name: string;
+  category: string;
+  subcategory: string;
+  price: number;
+  description: string;
+  emoji: string;
+  sizes?: string[];
+  sizeLabel?: string;
+}[] = [
+  {
+    name: "Basic Cotton T-Shirt",
+    category: "Men's Clothing",
+    subcategory: "T-Shirts",
+    price: 1200,
+    description: "Comfortable everyday cotton T-shirt.",
+    emoji: "👕",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    sizeLabel: "Select Size"
+  },
+  {
+    name: "Men's Casual Shirt",
+    category: "Men's Clothing",
+    subcategory: "Shirts",
+    price: 2200,
+    description: "Smart casual shirt for daily wear.",
+    emoji: "👔",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    sizeLabel: "Select Size"
+  },
+  {
+    name: "Men's Denim Jeans",
+    category: "Men's Clothing",
+    subcategory: "Jeans",
+    price: 2800,
+    description: "Classic denim jeans.",
+    emoji: "👖",
+    sizes: ["28", "30", "32", "34", "36", "38", "40"],
+    sizeLabel: "Select Waist Size"
+  },
+  {
+    name: "Women's Casual Top",
+    category: "Women's Clothing",
+    subcategory: "Tops",
+    price: 1600,
+    description: "Stylish everyday casual top.",
+    emoji: "👚",
+    sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+    sizeLabel: "Select Size"
+  },
+  {
+    name: "Women's Kurti",
+    category: "Women's Clothing",
+    subcategory: "Kurtis",
+    price: 2400,
+    description: "Comfortable everyday kurti.",
+    emoji: "👗",
+    sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+    sizeLabel: "Select Size"
+  },
+  {
+    name: "Women's Jeans",
+    category: "Women's Clothing",
+    subcategory: "Jeans",
+    price: 2900,
+    description: "Modern fit denim jeans.",
+    emoji: "👖",
+    sizes: ["26", "28", "30", "32", "34", "36"],
+    sizeLabel: "Select Waist Size"
+  },
+  {
+    name: "Kids T-Shirt",
+    category: "Kids' Clothing",
+    subcategory: "T-Shirts",
+    price: 850,
+    description: "Soft everyday T-shirt for kids.",
+    emoji: "👕",
+    sizes: ["2-3 Years", "4-5 Years", "6-7 Years", "8-9 Years", "10-11 Years", "12-13 Years"],
+    sizeLabel: "Select Age"
+  },
+  {
+    name: "Kids Casual Shirt",
+    category: "Kids' Clothing",
+    subcategory: "Shirts",
+    price: 1100,
+    description: "Casual shirt for children.",
+    emoji: "👔",
+    sizes: ["2-3 Years", "4-5 Years", "6-7 Years", "8-9 Years", "10-11 Years", "12-13 Years"],
+    sizeLabel: "Select Age"
+  },
+  {
+    name: "Kids Trousers",
+    category: "Kids' Clothing",
+    subcategory: "Trousers",
+    price: 1300,
+    description: "Comfortable kids trousers.",
+    emoji: "👖",
+    sizes: ["2-3 Years", "4-5 Years", "6-7 Years", "8-9 Years", "10-11 Years", "12-13 Years"],
+    sizeLabel: "Select Age"
+  },
+  {
+    name: "Casual Sneakers",
+    category: "Shoes & Accessories",
+    subcategory: "Shoes",
+    price: 3200,
+    description: "Everyday casual sneakers.",
+    emoji: "👟",
+    sizes: ["39", "40", "41", "42", "43", "44", "45"],
+    sizeLabel: "Select Shoe Size"
+  },
+  {
+    name: "Classic Sports Shoes",
+    category: "Shoes & Accessories",
+    subcategory: "Sports Shoes",
+    price: 3800,
+    description: "Comfortable sports shoes.",
+    emoji: "👟",
+    sizes: ["39", "40", "41", "42", "43", "44", "45"],
+    sizeLabel: "Select Shoe Size"
+  },
+  {
+    name: "Everyday Backpack",
+    category: "Shoes & Accessories",
+    subcategory: "Accessories",
+    price: 1800,
+    description: "Useful everyday backpack.",
+    emoji: "🎒"
+  }
 ];
 
 const homeProducts: Product[] = data.map(
@@ -114,17 +228,19 @@ const homeProducts: Product[] = data.map(
 );
 
 const clothingProducts: Product[] = clothingData.map(
-  ([name, category, subcategory, price, description, emoji], index) => ({
+  (item, index) => ({
     id: data.length + index + 1,
-    name,
-    category,
-    price,
-    description,
-    cat: category,
-    desc: description,
-    emoji,
+    name: item.name,
+    category: item.category,
+    price: item.price,
+    description: item.description,
+    cat: item.category,
+    desc: item.description,
+    emoji: item.emoji,
     department: "Clothing & Fashion",
-    subcategory
+    subcategory: item.subcategory,
+    sizes: item.sizes,
+    sizeLabel: item.sizeLabel
   })
 );
 
