@@ -1,3 +1,4 @@
+
 export type Order = {
   id: string;
   date: string;
@@ -7,7 +8,7 @@ export type Order = {
   address: string;
   pay: string;
   txn: string;
-  lines: { name: string; qty: number; price: number }[];
+  lines: { name: string; qty: number; price: number; size?: string }[];
   total: number;
 };
 
