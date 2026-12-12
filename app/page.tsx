@@ -25,13 +25,13 @@ const categories = [
   }
 ];
 
-const men'sSubcategories = [
-  "T-Shirts",
-  "Shirts",
-  "Jeans",
+const mensSubcategories = [
   "Pants",
+  "Shirts",
   "Trousers",
   "Jackets",
+  "T-Shirts",
+  "Jeans",
   "Shorts",
   "Other"
 ];
@@ -109,7 +109,7 @@ export default function HomePage() {
           {categories.map((category) => (
             <Link
               key={category.name}
-              href={`/products?department=Clothing%20%26%20Fashion&subcategory=${encodeURIComponent(category.name)}`}
+              href={`/products?category=${encodeURIComponent(category.name)}`}
               className="overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-md"
             >
               <img
@@ -134,10 +134,10 @@ export default function HomePage() {
         </h2>
 
         <div className="flex flex-wrap gap-2">
-          {men'sSubcategories.map((item) => (
+          {mensSubcategories.map((item) => (
             <Link
               key={item}
-              href={`/products?department=Clothing%20%26%20Fashion&subcategory=${encodeURIComponent(item)}`}
+              href={`/products?subcategory=${encodeURIComponent(item)}`}
               className="rounded-full border border-green-200 bg-white px-4 py-2 text-sm font-semibold hover:bg-green-50"
             >
               {item}
