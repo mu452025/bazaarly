@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -18,7 +19,9 @@ export default function Account() {
     return (
       <main className="px-4 py-14 text-center">
         <p>Please login to see your account.</p>
-        <Link href="/login" className="btn mt-4 inline-block">Login</Link>
+        <Link href="/login" className="btn mt-4 inline-block">
+          Login
+        </Link>
       </main>
     );
   }
@@ -27,10 +30,14 @@ export default function Account() {
     <main className="mx-auto max-w-xl px-4 py-5">
       <h1 className="text-2xl font-bold">Hi, {user.name}</h1>
       <p className="text-sm">{user.phone}</p>
-      <button className="btn-light mt-3" onClick={logout}>Logout</button>
+      <button className="btn-light mt-3" onClick={logout}>
+        Logout
+      </button>
 
       <h2 className="mb-2 mt-6 text-xl font-bold">My orders</h2>
+
       {orders.length === 0 && <p>No orders yet.</p>}
+
       <div className="space-y-3">
         {orders.map((o) => (
           <div key={o.id} className="card text-sm">
@@ -38,9 +45,23 @@ export default function Account() {
               <span>{o.id}</span>
               <span>{rs(o.total)}</span>
             </div>
+
             <p>{o.date} · {o.pay}</p>
-            <p>{o.lines.map((l) => `${l.name} x${l.qty}`).join(", ")}</p>
-            <p>{o.city}, {o.address}</p>
+
+            <div className="mt-2 space-y-1">
+              {o.lines.map((l, index) => (
+                <p key={index}>
+                  {l.name} × {l.qty}
+                  {l.size && (
+                    <span className="ml-2 font-semibold">
+                      Size: {l.size}
+                    </span>
+                  )}
+                </p>
+              ))}
+            </div>
+
+            <p className="mt-2">{o.city}, {o.address}</p>
           </div>
         ))}
       </div>
