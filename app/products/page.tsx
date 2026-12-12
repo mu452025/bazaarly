@@ -2,49 +2,91 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { PRODUCTS, rs } from "@/lib/products";
 import { useCart } from "@/lib/cart";
 
 export default function ProductsPage() {
+  const searchParams = useSearchParams();
+
   const [department, setDepartment] = useState("All");
+  const [category, setCategory] = useState("All");
   const [subcategory, setSubcategory] = useState("All");
   const [search, setSearch] = useState("");
+
   const { add } = useCart();
+
+  useEffect(() => {
+    const categoryParam = searchParams.get("category");
+    const subcategoryParam = searchParams.get("subcategory");
+
+    if (categoryParam) {
+      setDepartment("Clothing & Fashion");
+      setCategory(categoryParam);
+      setSubcategory("All");
+    } else if (subcategoryParam) {
+      setDepartment("Clothing & Fashion");
+      setCategory("All");
+      setSubcategory(subcategoryParam);
+    } else {
+      setDepartment("All");
+      setCategory("All");
+      setSubcategory("All");
+    }
+  }, [searchParams]);
 
   const departmentProducts = PRODUCTS.filter((product) => {
     return department === "All" || product.department === department;
   });
 
-  const subcategories = Array.from(
-    new Set(departmentProducts.map((product) => product.subcategory || product.cat))
+  const categories = Array.from(
+    new Set(departmentProducts.map((product) => product.cat))
   );
 
-  const filteredProducts = departmentProducts.filter((product) => {
-    const productSubcategory = product.subcategory || product.cat;
+  const categoryProducts = departmentProducts.filter((product) => {
+    return category === "All" || product.cat === category;
+  });
 
+  const subcategories = Array.from(
+    new Set(
+      categoryProducts.map(
+        (product) => product.subcategory || product.cat
+      )
+    )
+  );
+
+  const filteredProducts = categoryProducts.filter((product) => {
     const matchesSubcategory =
-      subcategory === "All" || productSubcategory === subcategory;
+      subcategory === "All" ||
+      (product.subcategory || product.cat) === subcategory;
 
-    const matchesSearch =
-      product.name.toLowerCase().includes(search.toLowerCase());
+    const matchesSearch = product.name
+      .toLowerCase()
+      .includes(search.toLowerCase());
 
     return matchesSubcategory && matchesSearch;
   });
 
-  function changeDepartment(value: string) {
+  function selectDepartment(value: string) {
     setDepartment(value);
+    setCategory("All");
+    setSubcategory("All");
+  }
+
+  function selectCategory(value: string) {
+    setCategory(value);
     setSubcategory("All");
   }
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-6">
       <h1 className="text-2xl font-extrabold">
-        Our Products
+        Shop Products
       </h1>
 
       <p className="mt-1 text-sm text-gray-600">
-        Shop fashion, shoes and everyday essentials at Bazaarly.
+        Welcome to Bazaarly. Find your everyday favourites.
       </p>
 
       <input
@@ -54,8 +96,8 @@ export default function ProductsPage() {
         onChange={(e) => setSearch(e.target.value)}
       />
 
-      <h2 className="mt-6 mb-3 text-lg font-bold">
-        Shop Departments
+      <h2 className="mb-3 mt-6 text-lg font-bold">
+        Departments
       </h2>
 
       <div className="flex flex-wrap gap-2">
@@ -66,11 +108,11 @@ export default function ProductsPage() {
         ].map((item) => (
           <button
             key={item}
-            onClick={() => changeDepartment(item)}
+            onClick={() => selectDepartment(item)}
             className={`rounded-full border border-brand px-4 py-2 text-sm font-semibold ${
               department === item
                 ? "bg-brand text-white"
-                : "bg-white text-gray-800"
+                : "bg-white"
             }`}
           >
             {item}
@@ -80,7 +122,7 @@ export default function ProductsPage() {
 
       {department === "Clothing & Fashion" && (
         <>
-          <h2 className="mt-7 mb-3 text-lg font-bold">
+          <h2 className="mb-3 mt-7 text-lg font-bold">
             Clothing Categories
           </h2>
 
@@ -93,13 +135,12 @@ export default function ProductsPage() {
             ].map((item) => (
               <button
                 key={item}
-                onClick={() => {
-                  setDepartment("All");
-                  setSearch("");
-                  setSubcategory("All");
-                  setDepartment("Clothing & Fashion");
-                }}
-                className="rounded-lg border bg-white p-3 text-sm font-semibold"
+                onClick={() => selectCategory(item)}
+                className={`rounded-lg border p-3 text-sm font-semibold ${
+                  category === item
+                    ? "border-brand bg-leaf text-green-900"
+                    : "bg-white"
+                }`}
               >
                 {item}
               </button>
@@ -108,8 +149,10 @@ export default function ProductsPage() {
         </>
       )}
 
-      <h2 className="mt-7 mb-3 text-lg font-bold">
-        {department === "All" ? "Categories" : "Subcategories"}
+      <h2 className="mb-3 mt-7 text-lg font-bold">
+        {department === "Clothing & Fashion"
+          ? "Subcategories"
+          : "Product Categories"}
       </h2>
 
       <div className="flex flex-wrap gap-2">
@@ -139,10 +182,29 @@ export default function ProductsPage() {
         ))}
       </div>
 
+      {department !== "Clothing & Fashion" && (
+        <div className="mt-4 flex flex-wrap gap-2">
+          {categories.map((item) => (
+            <button
+              key={item}
+              onClick={() => selectCategory(item)}
+              className={`rounded-full border px-3 py-2 text-xs ${
+                category === item
+                  ? "bg-brand text-white"
+                  : "bg-white"
+              }`}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+      )}
+
       <div className="mt-7 flex items-center justify-between">
         <h2 className="text-xl font-extrabold">
           Products
         </h2>
+
         <span className="text-sm text-gray-500">
           {filteredProducts.length} items
         </span>
@@ -150,7 +212,7 @@ export default function ProductsPage() {
 
       {filteredProducts.length === 0 && (
         <p className="mt-6 text-gray-600">
-          No products found.
+          No products found. Try another category.
         </p>
       )}
 
