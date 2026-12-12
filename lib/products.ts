@@ -8,6 +8,8 @@ export type Product = {
   cat: string;
   desc: string;
   emoji: string;
+  department?: string;
+  subcategory?: string;
 };
 
 const data: [string, string, number, string][] = [
@@ -78,7 +80,25 @@ const emojis: Record<string, string> = {
   "Household Accessories": "🏠"
 };
 
-export const products: Product[] = data.map(
+const clothingData: [string, string, string, number, string, string][] = [
+  ["Basic Cotton T-Shirt", "Men's Clothing", "T-Shirts", 1200, "Comfortable everyday cotton T-shirt.", "👕"],
+  ["Men's Casual Shirt", "Men's Clothing", "Shirts", 2200, "Smart casual shirt for daily wear.", "👔"],
+  ["Men's Denim Jeans", "Men's Clothing", "Jeans", 2800, "Classic denim jeans.", "👖"],
+
+  ["Women's Casual Top", "Women's Clothing", "Tops", 1600, "Stylish everyday casual top.", "👚"],
+  ["Women's Kurti", "Women's Clothing", "Kurtis", 2400, "Comfortable everyday kurti.", "👗"],
+  ["Women's Jeans", "Women's Clothing", "Jeans", 2900, "Modern fit denim jeans.", "👖"],
+
+  ["Kids T-Shirt", "Kids' Clothing", "T-Shirts", 850, "Soft everyday T-shirt for kids.", "👕"],
+  ["Kids Casual Shirt", "Kids' Clothing", "Shirts", 1100, "Casual shirt for children.", "👔"],
+  ["Kids Trousers", "Kids' Clothing", "Trousers", 1300, "Comfortable kids trousers.", "👖"],
+
+  ["Casual Sneakers", "Shoes & Accessories", "Shoes", 3200, "Everyday casual sneakers.", "👟"],
+  ["Classic Sports Shoes", "Shoes & Accessories", "Sports Shoes", 3800, "Comfortable sports shoes.", "👟"],
+  ["Everyday Backpack", "Shoes & Accessories", "Accessories", 1800, "Useful everyday backpack.", "🎒"]
+];
+
+const homeProducts: Product[] = data.map(
   ([name, category, price, description], index) => ({
     id: index + 1,
     name,
@@ -87,9 +107,31 @@ export const products: Product[] = data.map(
     description,
     cat: category,
     desc: description,
-    emoji: emojis[category] || "🧴"
+    emoji: emojis[category] || "🧴",
+    department: "Home & Cleaning",
+    subcategory: category
   })
 );
+
+const clothingProducts: Product[] = clothingData.map(
+  ([name, category, subcategory, price, description, emoji], index) => ({
+    id: data.length + index + 1,
+    name,
+    category,
+    price,
+    description,
+    cat: category,
+    desc: description,
+    emoji,
+    department: "Clothing & Fashion",
+    subcategory
+  })
+);
+
+export const products: Product[] = [
+  ...homeProducts,
+  ...clothingProducts
+];
 
 export const PRODUCTS = products;
 
