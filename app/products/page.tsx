@@ -2,12 +2,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { PRODUCTS, rs } from "@/lib/products";
 import { useCart } from "@/lib/cart";
 
-export default function ProductsPage() {
+function ProductsContent() {
   const searchParams = useSearchParams();
 
   const [department, setDepartment] = useState("All");
@@ -24,7 +24,7 @@ export default function ProductsPage() {
     if (categoryParam) {
       setDepartment("Clothing & Fashion");
       setCategory(categoryParam);
-      setSubcategory("All");
+      setSubcategory(subcategoryParam || "All");
     } else if (subcategoryParam) {
       setDepartment("Clothing & Fashion");
       setCategory("All");
@@ -81,9 +81,7 @@ export default function ProductsPage() {
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-6">
-      <h1 className="text-2xl font-extrabold">
-        Shop Products
-      </h1>
+      <h1 className="text-2xl font-extrabold">Shop Products</h1>
 
       <p className="mt-1 text-sm text-gray-600">
         Welcome to Bazaarly. Find your everyday favourites.
@@ -96,23 +94,15 @@ export default function ProductsPage() {
         onChange={(e) => setSearch(e.target.value)}
       />
 
-      <h2 className="mb-3 mt-6 text-lg font-bold">
-        Departments
-      </h2>
+      <h2 className="mb-3 mt-6 text-lg font-bold">Departments</h2>
 
       <div className="flex flex-wrap gap-2">
-        {[
-          "All",
-          "Home & Cleaning",
-          "Clothing & Fashion"
-        ].map((item) => (
+        {["All", "Home & Cleaning", "Clothing & Fashion"].map((item) => (
           <button
             key={item}
             onClick={() => selectDepartment(item)}
             className={`rounded-full border border-brand px-4 py-2 text-sm font-semibold ${
-              department === item
-                ? "bg-brand text-white"
-                : "bg-white"
+              department === item ? "bg-brand text-white" : "bg-white"
             }`}
           >
             {item}
@@ -159,9 +149,7 @@ export default function ProductsPage() {
         <button
           onClick={() => setSubcategory("All")}
           className={`rounded-full border px-4 py-2 text-sm ${
-            subcategory === "All"
-              ? "bg-brand text-white"
-              : "bg-white"
+            subcategory === "All" ? "bg-brand text-white" : "bg-white"
           }`}
         >
           All
@@ -172,9 +160,7 @@ export default function ProductsPage() {
             key={item}
             onClick={() => setSubcategory(item)}
             className={`rounded-full border px-4 py-2 text-sm ${
-              subcategory === item
-                ? "bg-brand text-white"
-                : "bg-white"
+              subcategory === item ? "bg-brand text-white" : "bg-white"
             }`}
           >
             {item}
@@ -189,9 +175,7 @@ export default function ProductsPage() {
               key={item}
               onClick={() => selectCategory(item)}
               className={`rounded-full border px-3 py-2 text-xs ${
-                category === item
-                  ? "bg-brand text-white"
-                  : "bg-white"
+                category === item ? "bg-brand text-white" : "bg-white"
               }`}
             >
               {item}
@@ -201,10 +185,7 @@ export default function ProductsPage() {
       )}
 
       <div className="mt-7 flex items-center justify-between">
-        <h2 className="text-xl font-extrabold">
-          Products
-        </h2>
-
+        <h2 className="text-xl font-extrabold">Products</h2>
         <span className="text-sm text-gray-500">
           {filteredProducts.length} items
         </span>
@@ -224,9 +205,7 @@ export default function ProductsPage() {
                 {product.emoji}
               </div>
 
-              <h3 className="mt-3 text-sm font-bold">
-                {product.name}
-              </h3>
+              <h3 className="mt-3 text-sm font-bold">{product.name}</h3>
 
               <p className="mt-1 text-xs text-gray-500">
                 {product.subcategory || product.cat}
@@ -247,5 +226,19 @@ export default function ProductsPage() {
         ))}
       </div>
     </main>
+  );
+}
+
+export default function ProductsPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="mx-auto max-w-6xl px-4 py-10">
+          Loading products...
+        </main>
+      }
+    >
+      <ProductsContent />
+    </Suspense>
   );
 }
