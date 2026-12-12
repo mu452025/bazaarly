@@ -1,155 +1,165 @@
 
 import Link from "next/link";
-import { PRODUCTS, CATEGORIES, rs } from "@/lib/products";
+import { PRODUCTS, rs } from "@/lib/products";
+
+const categories = [
+  {
+    name: "Men's Clothing",
+    image: "https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600",
+  },
+  {
+    name: "Women's Clothing",
+    image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600",
+  },
+  {
+    name: "Kids' Clothing",
+    image: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=600",
+  },
+  {
+    name: "Shoes & Accessories",
+    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600",
+  },
+];
+
+const subcategories = [
+  "Pants", "Shirts", "Trousers", "Jackets",
+  "T-Shirts", "Jeans", "Shorts", "Other",
+];
+
+const productImages = [
+  "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600",
+  "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600",
+  "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600",
+  "https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?w=600",
+  "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=600",
+  "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600",
+  "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=600",
+  "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=600",
+];
 
 export default function HomePage() {
-  const categoryIcons: Record<string, string> = {
-    "Dishwashing Liquid": "🧽",
-    "Floor Cleaner": "🧹",
-    "Toilet Cleaner": "🚽",
-    "Glass Cleaner": "🪟",
-    "Multipurpose Cleaner": "🧴",
-    "Brushes & Sponges": "🧼",
-    "Laundry": "👕",
-    "Household Accessories": "🏠",
-  };
-
   return (
-    <main className="min-h-screen bg-white text-slate-900">
-      <section className="relative overflow-hidden bg-gradient-to-br from-green-50 via-white to-green-100 px-5 py-12 sm:py-20">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2">
+    <main className="min-h-screen bg-gray-50 text-gray-900">
+
+      <section className="bg-green-800 px-4 py-10 text-white sm:py-16">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-2">
           <div>
-            <p className="font-bold uppercase tracking-widest text-green-700">
-              Your Everyday Shopping Destination
+            <p className="font-semibold tracking-widest text-green-200">
+              WELCOME TO BAZAARLY
             </p>
-            <h1 className="mt-4 text-5xl font-extrabold leading-tight text-green-800 sm:text-7xl">
-              Bazaarly
+            <h1 className="mt-3 text-4xl font-extrabold sm:text-6xl">
+              Shop Smart.<br />Live Better.
             </h1>
-            <h2 className="mt-3 text-2xl font-bold sm:text-4xl">
-              Shop Smart. Live Better.
-            </h2>
-            <p className="mt-4 max-w-lg text-slate-600">
-              Discover everyday home and cleaning essentials at great prices.
-              Simple shopping, better living.
+            <p className="mt-4 text-green-100">
+              Discover fashion, shoes and everyday essentials at great prices.
             </p>
             <Link
               href="/products"
-              className="mt-7 inline-block rounded-full bg-green-700 px-8 py-4 font-bold text-white shadow-lg transition hover:bg-green-800"
+              className="mt-6 inline-block rounded-lg bg-white px-7 py-3 font-bold text-green-800"
             >
-              Explore Products →
+              Start Shopping →
             </Link>
-            <div className="mt-8 flex flex-wrap gap-5 text-sm font-semibold text-green-800">
-              <span>🚚 Easy Shopping</span>
-              <span>✓ Everyday Value</span>
-              <span>🇵🇰 Made for Pakistan</span>
-            </div>
           </div>
-
-          <div className="relative flex min-h-72 items-center justify-center rounded-[2rem] bg-gradient-to-br from-green-200 to-green-500 p-8 shadow-xl">
-            <div className="absolute right-5 top-5 h-32 w-32 rounded-full bg-white/20" />
-            <div className="relative rounded-3xl bg-white/90 p-8 text-center shadow-2xl">
-              <div className="text-8xl">🛍️</div>
-              <p className="mt-3 text-3xl font-extrabold text-green-800">
-                Bazaarly
-              </p>
-              <p className="mt-1 font-semibold text-green-700">
-                Better Products, Bigger Savings!
-              </p>
-              <div className="mt-4 flex justify-center gap-3 text-4xl">
-                🧴 🧽 🧼
-              </div>
-            </div>
+          <div className="overflow-hidden rounded-2xl">
+            <img
+              src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1000"
+              alt="Shopping fashion collection"
+              className="h-64 w-full object-cover sm:h-80"
+            />
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-10">
-        <div className="flex items-center justify-between">
-          <h2 className="text-2xl font-extrabold">Shop by Category</h2>
-          <Link href="/products" className="font-bold text-green-700">
-            View All →
-          </Link>
+      <section className="mx-auto max-w-6xl px-4 py-9">
+        <div className="mb-5 flex items-center justify-between">
+          <h2 className="text-2xl font-extrabold">Clothing & Fashion</h2>
+          <span className="text-sm font-semibold text-green-700">Explore</span>
         </div>
 
-        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {CATEGORIES.map((category) => (
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {categories.map((category) => (
             <Link
-              key={category}
+              key={category.name}
               href="/products"
-              className="flex min-h-24 items-center gap-3 rounded-2xl bg-green-50 p-4 transition hover:bg-green-100"
+              className="overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-md"
             >
-              <span className="text-4xl">
-                {categoryIcons[category] || "🛒"}
-              </span>
-              <span className="text-sm font-bold text-green-900">
-                {category}
-              </span>
+              <img
+                src={category.image}
+                alt={category.name}
+                className="h-36 w-full object-cover sm:h-48"
+              />
+              <h3 className="p-3 text-center font-bold">
+                {category.name}
+              </h3>
             </Link>
           ))}
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pb-14">
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="text-sm font-bold uppercase tracking-wider text-green-700">
-              Our Collection
-            </p>
-            <h2 className="mt-1 text-2xl font-extrabold">
-              Popular Products
-            </h2>
-          </div>
+      <section className="mx-auto max-w-6xl px-4 pb-8">
+        <h2 className="mb-4 text-xl font-extrabold">Men's Clothing</h2>
+        <div className="flex flex-wrap gap-2">
+          {subcategories.map((item) => (
+            <Link
+              key={item}
+              href="/products"
+              className="rounded-full border border-green-200 bg-white px-4 py-2 text-sm font-semibold hover:bg-green-50"
+            >
+              {item}
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-8">
+        <div className="mb-5 flex items-center justify-between">
+          <h2 className="text-2xl font-extrabold">Popular Products</h2>
           <Link href="/products" className="font-bold text-green-700">
             View All →
           </Link>
         </div>
 
-        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
-          {PRODUCTS.slice(0, 8).map((product) => (
-            <div
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
+          {PRODUCTS.slice(0, 8).map((product, index) => (
+            <Link
               key={product.id}
-              className="overflow-hidden rounded-2xl border border-green-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+              href={`/product/${product.id}`}
+              className="overflow-hidden rounded-xl border bg-white shadow-sm transition hover:shadow-lg"
             >
-              <Link href={`/product/${product.id}`}>
-                <div className="flex h-36 items-center justify-center bg-gradient-to-br from-green-50 to-green-100 text-7xl">
-                  {product.emoji}
-                </div>
-                <div className="p-3">
-                  <h3 className="min-h-10 text-sm font-bold">
-                    {product.name}
-                  </h3>
-                  <p className="mt-2 text-lg font-extrabold text-green-800">
-                    {rs(product.price)}
-                  </p>
-                </div>
-              </Link>
-              <div className="px-3 pb-3">
-                <Link
-                  href={`/product/${product.id}`}
-                  className="block rounded-full bg-green-700 py-2 text-center text-sm font-bold text-white hover:bg-green-800"
-                >
+              <img
+                src={productImages[index]}
+                alt={product.name}
+                className="h-40 w-full object-cover"
+              />
+              <div className="p-3">
+                <h3 className="font-semibold">{product.name}</h3>
+                <p className="mt-2 text-lg font-extrabold text-green-800">
+                  {rs(product.price)}
+                </p>
+                <p className="mt-2 text-sm font-bold text-green-700">
                   View Product →
-                </Link>
+                </p>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </section>
 
-      <section className="mx-4 mb-12 rounded-3xl bg-green-800 px-6 py-10 text-center text-white">
-        <h2 className="text-3xl font-extrabold">
+      <section className="mx-4 mb-10 rounded-2xl bg-green-800 px-5 py-10 text-center text-white">
+        <h2 className="text-2xl font-extrabold">
           Better Products, Bigger Savings!
         </h2>
         <p className="mt-3 text-green-100">
-          Make everyday shopping easier with Bazaarly.
+          Your everyday shopping destination.
         </p>
         <Link
           href="/products"
-          className="mt-6 inline-block rounded-full bg-white px-7 py-3 font-bold text-green-800"
+          className="mt-5 inline-block rounded-lg bg-white px-7 py-3 font-bold text-green-800"
         >
-          Start Shopping
+          Explore Products
         </Link>
       </section>
+
     </main>
   );
 }
