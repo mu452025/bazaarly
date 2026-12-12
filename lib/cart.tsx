@@ -13,19 +13,26 @@ import { PRODUCTS } from "./products";
 type CartItem = {
   id: number;
   qty: number;
+  size?: string;
 };
 
 type CartContextType = {
   items: CartItem[];
-  add: (id: number, qty?: number) => void;
-  setQty: (id: number, qty: number) => void;
-  remove: (id: number) => void;
+  add: (id: number, qty?: number, size?: string) => void;
+  setQty: (id: number, qty: number, size?: string) => void;
+  remove: (id: number, size?: string) => void;
   clear: () => void;
   count: number;
   subtotal: number;
 };
 
 const CartContext = createContext<CartContextType | null>(null);
+
+const isSameItem = (
+  item: CartItem,
+  id: number,
+  size?: string
+) => item.id === id && item.size === size;
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
@@ -43,6 +50,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
             .map((item: any) => ({
               id: Number(item.id ?? item.product?.id),
               qty: Number(item.qty),
+              size:
+                typeof item.size === "string" && item.size
+                  ? item.size
+                  : undefined,
             }))
             .filter(
               (item: CartItem) =>
@@ -69,43 +80,56 @@ export function CartProvider({ children }: { children: ReactNode }) {
     } catch {}
   }, [items, loaded]);
 
-  function add(id: number, qty = 1) {
+  function add(id: number, qty = 1, size?: string) {
     if (!PRODUCTS.some((p) => p.id === id) || qty <= 0) return;
 
+    const product = PRODUCTS.find((p) => p.id === id);
+
+    if (product?.sizes?.length && !size) return;
+
     setItems((prev) => {
-      const found = prev.find((item) => item.id === id);
+      const found = prev.find((item) =>
+        isSameItem(item, id, size)
+      );
 
       if (found) {
         return prev.map((item) =>
-          item.id === id
+          isSameItem(item, id, size)
             ? { ...item, qty: item.qty + qty }
             : item
         );
       }
 
-      return [...prev, { id, qty }];
+      return [...prev, { id, qty, size }];
     });
   }
 
-  function setQty(id: number, qty: number) {
+  function setQty(id: number, qty: number, size?: string) {
     setItems((prev) =>
       qty <= 0
-        ? prev.filter((item) => item.id !== id)
+        ? prev.filter((item) => !isSameItem(item, id, size))
         : prev.map((item) =>
-            item.id === id ? { ...item, qty } : item
+            isSameItem(item, id, size)
+              ? { ...item, qty }
+              : item
           )
     );
   }
 
-  function remove(id: number) {
-    setItems((prev) => prev.filter((item) => item.id !== id));
+  function remove(id: number, size?: string) {
+    setItems((prev) =>
+      prev.filter((item) => !isSameItem(item, id, size))
+    );
   }
 
   function clear() {
     setItems([]);
   }
 
-  const count = items.reduce((sum, item) => sum + item.qty, 0);
+  const count = items.reduce(
+    (sum, item) => sum + item.qty,
+    0
+  );
 
   const subtotal = items.reduce((sum, item) => {
     const product = PRODUCTS.find((p) => p.id === item.id);
